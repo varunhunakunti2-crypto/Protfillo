@@ -142,7 +142,9 @@
     "motionShowcase": "My Showcase Project",
     "motionShowcaseSubtitle": "A visually rich React application that explores dynamic user interfaces.",
     "chocolateBar": "Burst! — Energy Bars",
-    "chocolateBarSubtitle": "Artisanal small-batch fruit & cacao energy bars dipped in 70% dark chocolate."
+    "chocolateBarSubtitle": "Artisanal small-batch fruit & cacao energy bars dipped in 70% dark chocolate.",
+    "designFeels": "Design Feels",
+    "designFeelsSubtitle": "An architectural motion showcase featuring segmented parallax hero layers and editorial typography."
   },
   "projectDetail": {
     "back": "Back",
@@ -355,6 +357,53 @@
             "Fast page loads with preloaded WebP & SVG assets",
             "Distinctive high-contrast brand palette",
             "Smooth interactive navigation",
+            "Deployed on Vercel"
+          ]
+        }
+      }
+    },
+    "7": {
+      "status": "Architectural Motion & Editorial Web Experience",
+      "title": "Design Feels",
+      "sections": {
+        "description": {
+          "title": "Project Overview",
+          "p1": "Design Feels is an architectural storytelling experience built around segmented WebP hero artwork, layered depth reveal animations, and refined editorial typography.",
+          "p2": "Engineered with React, Vite, and Tailwind CSS with preloaded fonts and segmented imagery so the opening sequence reveals smoothly without layout shift."
+        },
+        "features": {
+          "title": "Main Features",
+          "items": [
+            "11-layer segmented architectural hero reveal",
+            "Preloaded custom WOFF2 typography (no FOUT)",
+            "Responsive editorial layout across mobile & desktop",
+            "High-contrast dark architectural palette",
+            "Smooth interactive scroll & motion choreography"
+          ]
+        },
+        "techStack": {
+          "title": "Tech Stack",
+          "frontend": "React, Vite, Tailwind CSS",
+          "backend": "Static / Edge Delivery",
+          "database": "npm",
+          "auth": "ESLint",
+          "deployment": "Vercel"
+        },
+        "modules": {
+          "title": "Skills Demonstrated",
+          "items": [
+            "Layered Hero Choreography",
+            "Editorial Typography",
+            "Asset Preloading & Performance",
+            "Responsive Web Design"
+          ]
+        },
+        "highlights": {
+          "title": "Highlights",
+          "items": [
+            "Zero layout shift on opening animation",
+            "Preloaded segmented WebP artwork",
+            "Clean architectural aesthetic",
             "Deployed on Vercel"
           ]
         }

@@ -2,57 +2,79 @@
   <section
     id="projects"
     ref="projectsSection"
-    class="projects-section relative py-12 mb-24 md:mb-32 overflow-hidden bg-[#000]/80 backdrop-blur-lg"
+    class="projects-section relative py-12 mb-24 md:mb-32 overflow-hidden backdrop-blur-lg"
   >
     <div class="projects-pin-container h-[85svh] min-h-[520px] flex flex-col justify-center">
       <div class="projects-track flex flex-nowrap gap-6 px-[clamp(1rem,5vw,4rem)] w-max" ref="projectsTrack">
         <article
-          v-for="(project, index) in projects"
+          v-for="project in projects"
           :key="project.id"
           class="project-card flex flex-col flex-shrink-0 w-[82vw] sm:w-[70vw] max-w-[380px] rounded-[20px] overflow-hidden cursor-pointer"
-          ref="projectItems"
-            data-cursor="view"
-            @click="goToProject(project)"
-          >
-            <div class="project-image-container relative h-56 w-full overflow-hidden">
-          <!-- Category Badge -->
-          <div class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase" style="background: rgba(0,0,0,0.65); color: #fff; backdrop-filter: blur(8px);">
-            {{ project.category }}
-          </div>
-          
-          <!-- Links -->
-          <div class="absolute top-4 right-4 z-10 flex gap-2">
-             <a v-if="project.github" :href="project.github" target="_blank" rel="noopener noreferrer" @click.stop class="icon-btn magnetic-project-btn" aria-label="GitHub Repository">
+          data-cursor="view"
+          @click="goToProject(project)"
+        >
+          <div class="project-image-container relative h-56 w-full overflow-hidden">
+            <!-- Category Badge -->
+            <div
+              class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase"
+              style="background: rgba(0,0,0,0.65); color: #fff; backdrop-filter: blur(8px);"
+            >
+              {{ project.category }}
+            </div>
+
+            <!-- Links -->
+            <div class="absolute top-4 right-4 z-10 flex gap-2">
+              <a
+                v-if="project.github"
+                :href="project.github"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click.stop
+                class="icon-btn magnetic-project-btn"
+                aria-label="GitHub Repository"
+              >
                 <i class="bi bi-github"></i>
-             </a>
-             <a v-if="project.link" :href="project.link" target="_blank" rel="noopener noreferrer" @click.stop class="icon-btn magnetic-project-btn" aria-label="Live Site">
+              </a>
+              <a
+                v-if="project.link"
+                :href="project.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click.stop
+                class="icon-btn magnetic-project-btn"
+                aria-label="Live Site"
+              >
                 <i class="bi bi-box-arrow-up-right"></i>
-             </a>
+              </a>
+            </div>
+
+            <img
+              :src="project.image"
+              :alt="project.title"
+              class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
-          <img
-            :src="project.image"
-            :alt="project.title"
-            class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-105"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        
-        <div class="project-content p-6 flex-1 flex flex-col">
-          <h3 class="text-[1.35rem] font-bold mb-3 text-[color:var(--theme-text-strong)] tracking-tight">{{ project.title }}</h3>
-          <p class="text-[0.95rem] text-[color:var(--theme-text-muted)] mb-6 leading-relaxed">{{ project.description }}</p>
-          
-          <div class="flex flex-wrap gap-2 pt-2">
-            <span
-              v-for="(tag, tagIndex) in project.tags"
-              :key="tagIndex"
-              class="project-tag"
-            >
-              {{ tag }}
-            </span>
+          <div class="project-content p-6 flex-1 flex flex-col">
+            <h3 class="text-[1.35rem] font-bold mb-3 text-[color:var(--theme-text-strong)] tracking-tight">
+              {{ project.title }}
+            </h3>
+            <p class="text-[0.95rem] text-[color:var(--theme-text-muted)] mb-6 leading-relaxed">
+              {{ project.description }}
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-2 mt-auto">
+              <span
+                v-for="(tag, tagIndex) in project.tags"
+                :key="tagIndex"
+                class="project-tag"
+              >
+                {{ tag }}
+              </span>
+            </div>
           </div>
-        </div>
         </article>
       </div>
     </div>
@@ -68,16 +90,25 @@ import vibeVineImg from '@/assets/vibe-vine.webp';
 import animationGalleryImg from '@/assets/animation-gallery.webp';
 import motionShowcaseImg from '@/assets/motion-showcase.webp';
 import chocolateBarImg from '@/assets/chocolate-bar.webp';
+import designFeelsImg from '@/assets/design-feels.webp';
 
 const { t } = useI18n();
 const router = useRouter();
 const startPageTransition = inject('startPageTransition', null);
 const projectsSection = ref(null);
 const projectsTrack = ref(null);
-const projectItems = ref([]);
 const magneticCleanups = [];
 
 const projects = computed(() => [
+  {
+    id: 7,
+    category: "ARCHITECTURE • MOTION",
+    title: t('projects.designFeels') || "Design Feels",
+    description: t('projects.designFeelsSubtitle') || "An architectural motion showcase featuring segmented parallax hero layers and editorial typography.",
+    tags: ["React", "Tailwind CSS", "Motion"],
+    image: designFeelsImg,
+    link: "https://new-design-dusky.vercel.app/"
+  },
   {
     id: 2,
     category: "RESTAURANT • WEB APP",
@@ -99,16 +130,6 @@ const projects = computed(() => [
     link: "https://animation-gallary.vercel.app/"
   },
   {
-    id: 5,
-    category: "3D model",
-    title: t('projects.motionShowcase') || "My Showcase Project",
-    description: t('projects.motionShowcaseSubtitle') || "A visually rich React application that explores dynamic user interfaces.",
-    tags: ["Project", "Showcase","3D","Animation"],
-    image: motionShowcaseImg,
-    github: "https://github.com/varunhunakunti2-crypto/Motion-SHowcase",
-    link: "https://motion-s-howcase.vercel.app/"
-  },
-  {
     id: 6,
     category: "PRODUCT BRAND",
     title: t('projects.chocolateBar') || "Burst! — Energy Bars",
@@ -116,6 +137,16 @@ const projects = computed(() => [
     tags: ["Next.js", "React", "Tailwind CSS"],
     image: chocolateBarImg,
     link: "https://chocalatebar.vercel.app/"
+  },
+  {
+    id: 5,
+    category: "3D model",
+    title: t('projects.motionShowcase') || "My Showcase Project",
+    description: t('projects.motionShowcaseSubtitle') || "A visually rich React application that explores dynamic user interfaces.",
+    tags: ["Project", "Showcase", "3D", "Animation"],
+    image: motionShowcaseImg,
+    github: "https://github.com/varunhunakunti2-crypto/Motion-SHowcase",
+    link: "https://motion-s-howcase.vercel.app/"
   }
 ]);
 
@@ -196,8 +227,8 @@ onUnmounted(() => {
   position: relative;
   background: var(--project-card-bg);
   border: 1px solid var(--project-card-border);
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
               border-color 0.4s ease,
               background-color 0.4s ease;
   will-change: transform;
@@ -247,31 +278,31 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
-  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
 }
 
 .icon-btn:hover {
-  background: rgba(139, 92, 246, 0.85);
-  transform: scale(1.15) rotate(5deg);
-  box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+  background: #ffffff;
+  color: #000000;
+  transform: scale(1.1);
 }
 
 .project-tag {
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
   background: var(--project-tag-bg);
-  color: var(--project-tag-color);
   border: 1px solid var(--project-tag-border);
-  white-space: nowrap;
+  color: var(--project-tag-color);
   transition: all 0.3s ease;
 }
 
@@ -279,20 +310,6 @@ onUnmounted(() => {
   background: var(--project-tag-hover-bg);
   border-color: var(--project-tag-hover-border);
   color: var(--project-tag-hover-color);
-}
-
-:global([data-theme="dark"]) {
-  --project-card-bg: rgba(22, 25, 30, 0.65);
-  --project-card-border: rgba(255, 255, 255, 0.08);
-  --project-hover-border: rgba(139, 92, 246, 0.4);
-  --project-card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px -5px rgba(139, 92, 246, 0.18);
-  --project-title-hover: #ffffff;
-  --project-tag-bg: rgba(255, 255, 255, 0.03);
-  --project-tag-border: rgba(255, 255, 255, 0.08);
-  --project-tag-color: rgba(255, 255, 255, 0.7);
-  --project-tag-hover-bg: rgba(139, 92, 246, 0.12);
-  --project-tag-hover-border: rgba(139, 92, 246, 0.35);
-  --project-tag-hover-color: #ffffff;
 }
 
 :global([data-theme="light"]) {
@@ -307,6 +324,10 @@ onUnmounted(() => {
   --project-tag-hover-bg: rgba(99, 102, 241, 0.08);
   --project-tag-hover-border: rgba(99, 102, 241, 0.3);
   --project-tag-hover-color: #4f46e5;
+}
+
+.projects-section {
+  background-color: color-mix(in srgb, var(--theme-bg) 80%, transparent);
 }
 
 :root {

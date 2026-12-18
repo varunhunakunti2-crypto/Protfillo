@@ -38,7 +38,8 @@ React, Vue 3, Node.js, Next.js, TypeScript, JavaScript, Tailwind CSS, REST APIs,
 3. animation_gallary - gallery where artists display masterpieces and buyers discover and collect them. Repo: https://github.com/varunhunakunti2-crypto/animation_gallary
 4. Motion Showcase - visually rich React application exploring dynamic user interfaces. Repo: https://github.com/varunhunakunti2-crypto/Motion-SHowcase
 5. Burst! — Energy Bars - artisanal small-batch fruit & cacao energy bars dipped in 70% dark chocolate, built with Next.js, React, and Tailwind CSS. Live: https://chocalatebar.vercel.app/
-6. This portfolio itself - Vue 3 + Vite + Tailwind + GSAP/ScrollTrigger, full English <-> Japanese localization, Lenis smooth scrolling, an interactive vintage keyboard built with the Web Audio API, and this chat assistant.
+6. Design Feels - architectural motion showcase featuring segmented parallax hero layers and editorial typography, built with React, Vite, and Tailwind CSS. Live: https://new-design-dusky.vercel.app/
+7. This portfolio itself - Vue 3 + Vite + Tailwind + GSAP/ScrollTrigger, full English <-> Japanese localization, Lenis smooth scrolling, an interactive vintage keyboard built with the Web Audio API, and this chat assistant.
 
 ## Behaviour rules
 - Reply in the same language the visitor writes in (English or Japanese). Never mix languages in one reply.

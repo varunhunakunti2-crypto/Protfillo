@@ -31,29 +31,6 @@
         <div class="w-full max-w-xl my-1 md:my-2">
           <AtomSwarm label="Atom particle animation" :count="950" :spread="1.25" :dot-size="1.4" />
         </div>
-
-        <!-- Interactive Magnetic Pills Layout -->
-        <div ref="linksRef" class="flex flex-col items-center gap-6 w-full mt-2">
-          <!-- Social & Inquiry Links (Primary) -->
-          <div class="flex flex-wrap justify-center gap-4 w-full">
-            <a href="https://github.com/varunhunakunti2-crypto" target="_blank" rel="noopener noreferrer" class="footer-glass-pill cursor-pointer px-7 py-4 md:px-10 md:py-5 rounded-full font-bold text-sm md:text-base flex items-center gap-3 group" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
-              <i class="bi bi-github text-lg text-[var(--muted-foreground)] group-hover:text-[color:var(--foreground)] transition-colors"></i>
-              GITHUB
-            </a>
-            
-            <a href="https://www.linkedin.com/in/varun-kumar11/" target="_blank" rel="noopener noreferrer" class="footer-glass-pill cursor-pointer px-7 py-4 md:px-10 md:py-5 rounded-full font-bold text-sm md:text-base flex items-center gap-3 group" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
-              <i class="bi bi-linkedin text-lg text-[var(--muted-foreground)] group-hover:text-[color:var(--foreground)] transition-colors"></i>
-              LINKEDIN
-            </a>
-
-            <a href="mailto:varunhunakunti2@gmail.com" class="footer-glass-pill cursor-pointer px-7 py-4 md:px-10 md:py-5 rounded-full font-bold text-sm md:text-base flex items-center gap-3 group" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
-              <i class="bi bi-envelope text-lg text-[var(--muted-foreground)] group-hover:text-[color:var(--foreground)] transition-colors"></i>
-              INQUIRY
-            </a>
-          </div>
-
-
-        </div>
       </div>
 
       <!-- 3. Bottom Bar / Credits -->
@@ -95,7 +72,6 @@ gsap.registerPlugin(ScrollTrigger);
 const wrapperRef = ref(null);
 const giantTextRef = ref(null);
 const headingRef = ref(null);
-const linksRef = ref(null);
 
 let ctx;
 
@@ -165,7 +141,7 @@ onMounted(() => {
 
     // Staggered Content Reveal
     gsap.fromTo(
-      [headingRef.value, linksRef.value],
+      headingRef.value,
       { y: 50, opacity: 0 },
       {
         y: 0,

@@ -82,18 +82,6 @@
           </div>
         </div>
 
-        <div v-if="showSuggestions" class="bot-suggestions">
-          <button
-            v-for="s in suggestions"
-            :key="s"
-            class="bot-chip"
-            type="button"
-            @click="sendPreset(s)"
-          >
-            {{ s }}
-          </button>
-        </div>
-
         <p v-if="errorMessage" class="bot-error" role="alert">{{ errorMessage }}</p>
 
         <form class="bot-composer" @submit.prevent="sendMessage">
@@ -182,10 +170,6 @@ const inputRef = ref(null);
 
 const timers = [];
 
-const suggestions = computed(() => t("chatbot.suggestions"));
-const showSuggestions = computed(
-  () => messages.value.length === 0 && !isTyping.value && !errorMessage.value
-);
 const canSend = computed(() => draft.value.trim().length > 0 && !isTyping.value);
 
 let idCounter = 0;
@@ -290,11 +274,6 @@ const sendMessage = async () => {
     scrollToBottom();
     nextTick(() => inputRef.value?.focus());
   }
-};
-
-const sendPreset = (text) => {
-  draft.value = text;
-  sendMessage();
 };
 
 const onInputKeydown = (event) => {
