@@ -28,8 +28,8 @@
         </h2>
 
         <!-- Atom Swarm Effect (Middle of Footer) -->
-        <div class="w-full max-w-xl my-1 md:my-2">
-          <AtomSwarm label="Atom particle animation" :count="950" :spread="1.25" :dot-size="1.4" />
+        <div class="w-full max-w-2xl my-1 md:my-2">
+          <AtomSwarm label="Atom particle animation" :count="1150" :spread="1.38" :dot-size="1.55" />
         </div>
       </div>
 
@@ -166,8 +166,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
-
+/* Plus Jakarta Sans is already loaded in index.html — no duplicate request. */
 .cinematic-footer-wrapper {
   font-family: 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;

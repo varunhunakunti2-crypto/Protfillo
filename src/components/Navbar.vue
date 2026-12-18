@@ -303,6 +303,7 @@ import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import { makeMagnetic } from "@/composables/useMagnetic.js";
+import { loadLottie } from "@/composables/loadLottie";
 import hamburgerAnim from "@/assets/lottie/hamburger.json";
 import nightSky from "@/assets/lottie/night-sky.json";
 
@@ -554,7 +555,7 @@ onMounted(async () => {
     isReady.value = true;
   });
 
-  const { default: lottie } = await import("lottie-web");
+  const lottie = await loadLottie();
   menuAnim = lottie.loadAnimation({
     container: menuIconEl.value,
     renderer: "svg",

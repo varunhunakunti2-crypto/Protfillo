@@ -165,6 +165,7 @@
 import { computed, nextTick, onMounted, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import contactLeftBg from '@/assets/contact-left-bg.webp';
+import { loadLottie } from '@/composables/loadLottie';
 
 const contactWrapper = ref(null);
 const contactSection = ref(null);
@@ -495,8 +496,8 @@ const handleSubmit = async () => {
     resetForm();
     formLoadTime.value = Date.now();
 
-    const [{ default: lottie }, workAnimModule] = await Promise.all([
-      import('lottie-web'),
+    const [lottie, workAnimModule] = await Promise.all([
+      loadLottie(),
       import('@/assets/lottie/work.json'),
     ]);
     const workAnimData = workAnimModule.default ?? workAnimModule;

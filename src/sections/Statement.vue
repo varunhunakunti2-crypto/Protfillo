@@ -134,7 +134,7 @@ onUnmounted(() => {
 <style scoped>
 .statement-section {
   position: relative;
-  padding: 6rem 1.5rem;
+  padding: 5rem 1.5rem 2rem;
   overflow: hidden;
 }
 
@@ -330,7 +330,7 @@ onUnmounted(() => {
 
 @media (max-width: 768px) {
   .statement-section {
-    padding: 4rem 1rem;
+    padding: 3.5rem 1rem 1.5rem;
   }
 
   .statement-divider {

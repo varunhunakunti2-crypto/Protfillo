@@ -852,6 +852,14 @@ watch(locale, () => {
   .bot-teaser {
     max-width: calc(100vw - 6rem);
   }
+
+  /* Blur is the most expensive effect on phone GPUs — keep the frosted look
+     with a smaller radius and let the solid background do the heavy lifting. */
+  .bot-teaser,
+  .bot-panel {
+    backdrop-filter: blur(10px) saturate(115%);
+    -webkit-backdrop-filter: blur(10px) saturate(115%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

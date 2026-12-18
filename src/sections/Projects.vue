@@ -2,9 +2,9 @@
   <section
     id="projects"
     ref="projectsSection"
-    class="projects-section relative py-12 mb-24 md:mb-32 overflow-hidden backdrop-blur-lg"
+    class="projects-section relative py-4 md:py-6 mb-10 md:mb-14 overflow-hidden backdrop-blur-lg"
   >
-    <div class="projects-pin-container h-[85svh] min-h-[520px] flex flex-col justify-center">
+    <div class="projects-pin-container h-[66svh] min-h-[480px] flex flex-col justify-center">
       <div class="projects-track flex flex-nowrap gap-6 px-[clamp(1rem,5vw,4rem)] w-max" ref="projectsTrack">
         <article
           v-for="project in projects"
@@ -183,7 +183,7 @@ onMounted(async () => {
     ease: "none",
     scrollTrigger: {
       trigger: sectionEl,
-      start: "top 5%",
+      start: "top 14%",
       end: () => `+=${Math.abs(getScrollAmount())}`,
       pin: true,
       scrub: 1,

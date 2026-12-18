@@ -171,7 +171,22 @@ html {
 
 body {
   margin: 0;
+  /* Decorative fixed layers (menu circle, halo, noise) must never create a
+     horizontal scrollbar on phones. `clip` keeps sticky sections working. */
+  overflow-x: clip;
   color: var(--theme-text-strong);
   background: var(--theme-bg-gradient, none);
   background-color: var(--theme-bg);
+}
+
+/* Respect the OS motion preference. Only looping/decorative CSS animations are
+   shortened — UI transitions and GSAP-driven reveals stay usable. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

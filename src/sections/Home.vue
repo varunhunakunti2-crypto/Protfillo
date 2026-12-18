@@ -187,6 +187,7 @@ const heroScrollEl = ref(null);
 
 let wordIndex = 0;
 let timerId = null;
+let visibilityHandler = null;
 let scrollHandler = null;
 let heroObserver = null;
 let heroAnimating = false;
@@ -262,6 +263,19 @@ const startWordRotation = () => {
     wordIndex = (wordIndex + 1) % words.value.length;
     currentWord.value = words.value[wordIndex];
   }, WORD_ROTATE_MS);
+
+  // No reason to re-render the headline in a background tab.
+  if (!visibilityHandler) {
+    visibilityHandler = () => {
+      if (document.hidden) {
+        clearInterval(timerId);
+        timerId = null;
+      } else {
+        startWordRotation();
+      }
+    };
+    document.addEventListener("visibilitychange", visibilityHandler);
+  }
 };
 
 const startHeroEffects = () => {
@@ -363,6 +377,10 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   if (timerId) clearInterval(timerId);
+  if (visibilityHandler) {
+    document.removeEventListener("visibilitychange", visibilityHandler);
+    visibilityHandler = null;
+  }
   if (scrollHandler) window.removeEventListener("scroll", scrollHandler);
   if (heroObserver) heroObserver.disconnect();
   if (heroTimerId) clearTimeout(heroTimerId);

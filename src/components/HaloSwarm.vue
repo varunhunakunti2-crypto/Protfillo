@@ -5,28 +5,23 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from "vue";
-import { createElement } from "react";
-import { createRoot } from "react-dom/client";
-import { DotsEffect } from "@/components/react/DotsEffect";
+import { onMounted, ref } from "vue";
+import { useDotsSwarm } from "@/composables/useDotsSwarm";
 
 const props = defineProps({
   label: { type: String, default: "Halo particle animation" },
 });
 
 const hostEl = ref(null);
-let root = null;
+const { render } = useDotsSwarm(hostEl);
 
 onMounted(() => {
-  if (!hostEl.value) return;
-  root = createRoot(hostEl.value);
-  root.render(createElement(DotsEffect, { shape: "halo", count: 1200, label: props.label, style: { width: "100%", height: "100%" } }));
-});
-
-onBeforeUnmount(() => {
-  if (!root) return;
-  root.unmount();
-  root = null;
+  render({
+    shape: "halo",
+    count: 1200,
+    label: props.label,
+    style: { width: "100%", height: "100%" },
+  });
 });
 </script>
 

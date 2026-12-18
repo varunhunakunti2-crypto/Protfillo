@@ -37,10 +37,16 @@ const isPageTransitioning = ref(false);
 let transitionTimers = [];
 let lenisInstance = null;
 let tickerCallback = null;
+let visibilityHandler = null;
+let introRevealHandler = null;
+
+const prefersReducedMotion = () =>
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const onIntroDone = () => {
   showLoader.value = false;
-  if (lenisInstance) {
+  if (lenisInstance && !document.hidden) {
     lenisInstance.start();
   }
 };
@@ -48,38 +54,65 @@ const onIntroDone = () => {
 onMounted(() => {
   gsap.registerPlugin(ScrollTrigger);
 
-  // Initialize Lenis with smooth momentum physics
-  lenisInstance = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    orientation: "vertical",
-    gestureOrientation: "vertical",
-    smoothWheel: true,
-    wheelMultiplier: 1.0,
-    touchMultiplier: 1.5,
-    infinite: false,
-  });
+  // Reduced-motion users get native scrolling; ScrollTrigger still listens to
+  // the native scroll event, so every section keeps working.
+  if (!prefersReducedMotion()) {
+    // Initialize Lenis with smooth momentum physics
+    lenisInstance = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      syncTouch: false,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.5,
+      infinite: false,
+    });
 
-  window.__lenis = lenisInstance;
+    window.__lenis = lenisInstance;
 
-  if (showLoader.value) {
-    lenisInstance.stop();
+    if (showLoader.value) {
+      lenisInstance.stop();
+    }
+
+    // Synchronize Lenis scroll with GSAP ScrollTrigger
+    lenisInstance.on("scroll", ScrollTrigger.update);
+
+    tickerCallback = (time) => {
+      lenisInstance.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerCallback);
+    gsap.ticker.lagSmoothing(500, 33);
+
+    // Don't burn frames animating scroll in a background tab.
+    visibilityHandler = () => {
+      if (!lenisInstance) return;
+      if (document.hidden) {
+        lenisInstance.stop();
+      } else if (!showLoader.value && !isPageTransitioning.value) {
+        lenisInstance.start();
+      }
+    };
+    document.addEventListener("visibilitychange", visibilityHandler);
   }
-
-  // Synchronize Lenis scroll with GSAP ScrollTrigger
-  lenisInstance.on("scroll", ScrollTrigger.update);
-
-  tickerCallback = (time) => {
-    lenisInstance.raf(time * 1000);
-  };
-  gsap.ticker.add(tickerCallback);
-  gsap.ticker.lagSmoothing(500, 33);
 });
 
 onBeforeUnmount(() => {
   if (tickerCallback) {
     gsap.ticker.remove(tickerCallback);
+    tickerCallback = null;
   }
+  if (visibilityHandler) {
+    document.removeEventListener("visibilitychange", visibilityHandler);
+    visibilityHandler = null;
+  }
+  if (introRevealHandler) {
+    window.removeEventListener("intro:reveal", introRevealHandler);
+    introRevealHandler = null;
+  }
+  transitionTimers.forEach((timer) => window.clearTimeout(timer));
+  transitionTimers = [];
   if (lenisInstance) {
     lenisInstance.destroy();
     lenisInstance = null;
@@ -89,6 +122,10 @@ onBeforeUnmount(() => {
 
 const startPageTransition = (onMidpoint) => {
   if (isPageTransitioning.value) return;
+  if (prefersReducedMotion()) {
+    if (typeof onMidpoint === "function") onMidpoint();
+    return;
+  }
   isPageTransitioning.value = true;
   if (window.__lenis) {
     window.__lenis.stop();
@@ -138,7 +175,7 @@ router.beforeEach((to, from, next) => {
 });
 
 // Restore scroll position while the intro tiles still cover the screen.
-window.addEventListener("intro:reveal", () => {
+introRevealHandler = () => {
   const saved = sessionStorage.getItem("scrollY");
   if (saved === null) return;
   sessionStorage.removeItem("scrollY");
@@ -152,7 +189,10 @@ window.addEventListener("intro:reveal", () => {
     window.scrollTo({ top: targetY, behavior: "instant" });
   }
   document.body.style.overflow = prev;
-}, { once: true });
+  window.removeEventListener("intro:reveal", introRevealHandler);
+  introRevealHandler = null;
+};
+window.addEventListener("intro:reveal", introRevealHandler);
 </script>
 
 <style>
@@ -220,14 +260,27 @@ body::-webkit-scrollbar {
 /* Dynamic Noise Overlay */
 .noise-overlay {
   position: fixed;
-  inset: -100%;
-  width: 300%;
-  height: 300%;
+  /* 150% is enough for the ±15% keyframe travel; a 300% layer costs 4x the
+     texture memory and repaint work on every step. */
+  inset: -25%;
+  width: 150%;
+  height: 150%;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   opacity: 0.025;
   pointer-events: none;
   z-index: 99;
-  animation: noiseAnimation 0.8s steps(4) infinite;
+  contain: paint;
+  will-change: transform;
+  animation: noiseAnimation 1.2s steps(4) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noise-overlay {
+    animation: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
 }
 
 @keyframes noiseAnimation {

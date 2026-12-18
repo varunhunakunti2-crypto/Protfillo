@@ -79,11 +79,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
-import motionImg from '@/assets/motion-showcase.webp';
-import galleryImg from '@/assets/animation-gallery.webp';
-import vibeVineImg from '@/assets/vibe-vine.webp';
-import i18nImg from '@/assets/i18n-showcase.jpg';
-import perfImg from '@/assets/perf-showcase.jpg';
+import comingSoonImg from '@/assets/coming-soon-mascot.webp';
 
 const { t, locale } = useI18n();
 const isJa = computed(() => locale.value === 'ja');
@@ -107,37 +103,37 @@ const cardDefs = [
     key: 'fullstack',
     layout: 'landscape',
     tone: 'orange',
-    image: perfImg,
+    image: comingSoonImg,
   },
   {
     key: 'motion',
     layout: 'landscape',
     tone: 'coral',
-    image: motionImg,
+    image: comingSoonImg,
   },
   {
     key: 'uiux',
     layout: 'landscape',
     tone: 'mint',
-    image: galleryImg,
+    image: comingSoonImg,
   },
   {
     key: 'i18n',
     layout: 'landscape',
     tone: 'lilac',
-    image: i18nImg,
+    image: comingSoonImg,
   },
   {
     key: 'performance',
     layout: 'landscape',
     tone: 'cream',
-    image: perfImg,
+    image: comingSoonImg,
   },
   {
     key: 'integration',
     layout: 'landscape',
     tone: 'lavender',
-    image: vibeVineImg,
+    image: comingSoonImg,
   },
 ];
 
@@ -725,16 +721,17 @@ onUnmounted(() => {
   height: 100%;
   border-radius: clamp(16px, 1.6vw, 22px);
   overflow: hidden;
-  background: rgba(20, 19, 29, 0.15);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  box-shadow: none;
+  border: none;
 }
 
 .svc-card-img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 0.75rem;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
