@@ -6,7 +6,7 @@
           {{ $t('keyboard.title', 'Interactive Keyboard') }}
         </h2>
         <p class="text-lg text-muted-foreground max-w-2xl mx-auto opacity-0 section-desc">
-          {{ $t('keyboard.desc', 'A fully functional vintage keyboard built with Vue, Tailwind, and Web Audio API.') }}
+          {{ $t('keyboard.desc', 'A fully functional  keyboard built with Vue, Tailwind, and Web Audio API.') }}
         </p>
       </div>
       
