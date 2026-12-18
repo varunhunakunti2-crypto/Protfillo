@@ -131,6 +131,7 @@
     <!-- Floating action button -->
     <button
       class="bot-fab"
+      :class="{ 'is-mascot': !isOpen }"
       type="button"
       :aria-label="isOpen ? t('chatbot.close') : t('chatbot.open')"
       :aria-expanded="isOpen"
@@ -448,11 +449,22 @@ watch(locale, () => {
 }
 
 .bot-fab-mascot {
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.75rem;
+  height: 2.75rem;
   object-fit: contain;
   pointer-events: none;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bot-fab.is-mascot,
+.bot-fab.is-mascot:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.bot-fab.is-mascot:hover {
+  transform: scale(1.08);
 }
 
 .bot-fab:hover {
