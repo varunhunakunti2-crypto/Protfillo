@@ -64,7 +64,6 @@ import { computed, inject, onMounted, onUnmounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { makeMagnetic } from '@/composables/useMagnetic.js';
-import freelanceHubImg from '@/assets/freelance-hub.webp';
 import vibeVineImg from '@/assets/vibe-vine.webp';
 import animationGalleryImg from '@/assets/animation-gallery.webp';
 import motionShowcaseImg from '@/assets/motion-showcase.webp';
@@ -78,16 +77,6 @@ const projectItems = ref([]);
 const magneticCleanups = [];
 
 const projects = computed(() => [
-  {
-    id: 1,
-    category: "WEB • PLATFORM",
-    title: t('projects.freelanceHub') || "FreelaceHub",
-    description: t('projects.freelanceHubSubtitle') || "A platform for freelancers and clients to connect and collaborate.",
-    tags: ["React", "Node.js", "MongoDB"],
-    image: freelanceHubImg,
-    github: "https://github.com/varunhunakunti2-crypto/FreelaceHub",
-    link: "https://freelace-hub.vercel.app/"
-  },
   {
     id: 2,
     category: "RESTAURANT • WEB APP",

@@ -1,5 +1,5 @@
 <template>
-  <IntroLoader v-if="showLoader" @done="showLoader = false" />
+  <IntroLoader v-if="showLoader" @done="onIntroDone" />
   <ScrollIndicator v-if="showScrollIndicator" />
   <Background />
   <div class="noise-overlay" aria-hidden="true"></div>
@@ -38,6 +38,13 @@ let transitionTimers = [];
 let lenisInstance = null;
 let tickerCallback = null;
 
+const onIntroDone = () => {
+  showLoader.value = false;
+  if (lenisInstance) {
+    lenisInstance.start();
+  }
+};
+
 onMounted(() => {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -55,6 +62,10 @@ onMounted(() => {
 
   window.__lenis = lenisInstance;
 
+  if (showLoader.value) {
+    lenisInstance.stop();
+  }
+
   // Synchronize Lenis scroll with GSAP ScrollTrigger
   lenisInstance.on("scroll", ScrollTrigger.update);
 
@@ -62,7 +73,7 @@ onMounted(() => {
     lenisInstance.raf(time * 1000);
   };
   gsap.ticker.add(tickerCallback);
-  gsap.ticker.lagSmoothing(0);
+  gsap.ticker.lagSmoothing(500, 33);
 });
 
 onBeforeUnmount(() => {

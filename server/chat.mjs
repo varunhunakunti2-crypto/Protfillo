@@ -33,12 +33,11 @@ export const SYSTEM_PROMPT = `You are the friendly assistant embedded on Varun S
 React, Vue 3, Node.js, Next.js, TypeScript, JavaScript, Tailwind CSS, REST APIs, GSAP / ScrollTrigger animation, English/Japanese internationalization (i18n), performance optimization, responsive and accessible UI.
 
 ## Projects
-1. FreelaceHub - full-stack freelance marketplace connecting clients and freelancers: project posting, job search, applications, client & freelancer dashboards, authentication, SSR. Stack: Next.js, React, TypeScript, Tailwind CSS, Next.js API Routes, Node.js. Repo: https://github.com/varunhunakunti2-crypto/FreelaceHub
-2. JLPT Practice Lab - interactive JLPT practice platform built from real exam patterns, designed to make learning clearer and less stressful.
-3. VIBE&VINE - craft cocktails and social dining website, modern flavors in a vibrant atmosphere.
-4. animation_gallary - gallery where artists display masterpieces and buyers discover and collect them. Repo: https://github.com/varunhunakunti2-crypto/animation_gallary
-5. Motion Showcase - visually rich React application exploring dynamic user interfaces. Repo: https://github.com/varunhunakunti2-crypto/Motion-SHowcase
-6. This portfolio itself - Vue 3 + Vite + Tailwind + GSAP/ScrollTrigger, full English <-> Japanese localization, Lenis smooth scrolling, an interactive vintage keyboard built with the Web Audio API, and this chat assistant.
+1. JLPT Practice Lab - interactive JLPT practice platform built from real exam patterns, designed to make learning clearer and less stressful.
+2. VIBE&VINE - craft cocktails and social dining website, modern flavors in a vibrant atmosphere.
+3. animation_gallary - gallery where artists display masterpieces and buyers discover and collect them. Repo: https://github.com/varunhunakunti2-crypto/animation_gallary
+4. Motion Showcase - visually rich React application exploring dynamic user interfaces. Repo: https://github.com/varunhunakunti2-crypto/Motion-SHowcase
+5. This portfolio itself - Vue 3 + Vite + Tailwind + GSAP/ScrollTrigger, full English <-> Japanese localization, Lenis smooth scrolling, an interactive vintage keyboard built with the Web Audio API, and this chat assistant.
 
 ## Behaviour rules
 - Reply in the same language the visitor writes in (English or Japanese). Never mix languages in one reply.

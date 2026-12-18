@@ -79,7 +79,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
-import freelanceImg from '@/assets/freelance-hub.webp';
 import motionImg from '@/assets/motion-showcase.webp';
 import galleryImg from '@/assets/animation-gallery.webp';
 import vibeVineImg from '@/assets/vibe-vine.webp';
@@ -108,7 +107,7 @@ const cardDefs = [
     key: 'fullstack',
     layout: 'landscape',
     tone: 'orange',
-    image: freelanceImg,
+    image: perfImg,
   },
   {
     key: 'motion',

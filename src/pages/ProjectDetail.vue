@@ -92,14 +92,14 @@ const route = useRoute();
 const router = useRouter();
 const startPageTransition = inject("startPageTransition", null);
 
-const activeId = computed(() => String(route.query.id || "1"));
+const activeId = computed(() => String(route.query.id || "2"));
 
 const currentProject = computed(() => {
   const details = tm("projectDetails");
   if (details && details[activeId.value]) {
     return details[activeId.value];
   }
-  return details && details["1"] ? details["1"] : {
+  return details && details["2"] ? details["2"] : {
     status: t("projectDetail.status"),
     title: t("projectDetail.title"),
     sections: {}

@@ -18,24 +18,39 @@ const LOTTIE_RENDERER_SETTINGS = {
 
 const el = ref(null);
 let anim = null;
+let onIntroReveal = null;
 
 onMounted(async () => {
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  const loaderActive = Boolean(document.querySelector('.intro-loader'));
   const { default: lottie } = await import("lottie-web");
+  if (!el.value) return;
+
   anim = lottie.loadAnimation({
     container: el.value,
     renderer: LOTTIE_RENDERER,
     loop: true,
-    autoplay: true,
+    autoplay: !loaderActive,
     animationData: nightSky,
     rendererSettings: LOTTIE_RENDERER_SETTINGS,
   });
 
   // Slightly slower playback keeps the background calm and unobtrusive.
   anim.setSpeed(isMobile ? 0.5 : LOTTIE_SPEED);
+
+  if (loaderActive) {
+    onIntroReveal = () => {
+      anim?.play();
+    };
+    window.addEventListener("intro:reveal", onIntroReveal, { once: true });
+  }
 });
 
 onBeforeUnmount(() => {
+  if (onIntroReveal) {
+    window.removeEventListener("intro:reveal", onIntroReveal);
+    onIntroReveal = null;
+  }
   anim?.destroy();
   anim = null;
 });

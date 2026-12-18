@@ -1,19 +1,27 @@
 <template>
   <div v-if="isVisible" class="intro-loader" aria-hidden="true">
     <div class="intro-tiles">
-      <div ref="tile1" class="intro-tile"></div>
-      <div ref="tile2" class="intro-tile"></div>
-      <div ref="tile3" class="intro-tile"></div>
-      <div ref="tile4" class="intro-tile"></div>
-      <div ref="tile5" class="intro-tile"></div>
+      <div class="intro-tile" :class="{ 'is-exiting': isExiting }"></div>
+      <div class="intro-tile" :class="{ 'is-exiting': isExiting }"></div>
+      <div class="intro-tile" :class="{ 'is-exiting': isExiting }"></div>
+      <div class="intro-tile" :class="{ 'is-exiting': isExiting }"></div>
+      <div
+        class="intro-tile"
+        :class="{ 'is-exiting': isExiting }"
+        @animationend="onTileExitEnd"
+      ></div>
     </div>
-    <div class="intro-title" :class="{ 'is-ready': isTitleReady }" ref="titleEl">
+    <div
+      class="intro-title"
+      :class="{ 'is-ready': isTitleReady, 'is-exiting': isExiting }"
+    >
       <div class="title-row">
-        <div class="title-charts-cont"><span ref="seg1">V</span></div>
-        <div class="title-charts-cont"><span ref="seg2">ARUN</span></div>
+        <div class="title-charts-cont"><span class="seg-1">V</span></div>
+        <div class="title-charts-cont">
+          <span class="seg-2" @animationend="onSlideEnd">ARUN</span>
+        </div>
         <div class="title-space">&nbsp;</div>
-        <div class="title-charts-cont"><span ref="seg3">S</span></div>
-        <div class="title-charts-cont"><span ref="seg4"></span></div>
+        <div class="title-charts-cont"><span class="seg-3">S</span></div>
       </div>
     </div>
   </div>
@@ -21,32 +29,42 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import gsap from "gsap";
 
 const emit = defineEmits(["done"]);
 
-const titleEl = ref(null);
-const seg1 = ref(null);
-const seg2 = ref(null);
-const seg3 = ref(null);
-const seg4 = ref(null);
-const tile1 = ref(null);
-const tile2 = ref(null);
-const tile3 = ref(null);
-const tile4 = ref(null);
-const tile5 = ref(null);
 const isVisible = ref(true);
 const isTitleReady = ref(false);
+const isExiting = ref(false);
 
-let slideTimeline = null;
-let exitTimeline = null;
 let previousOverflow = "";
+let revealTimer = null;
+let slideFallbackTimer = null;
+let exitFallbackTimer = null;
+let hasTriggeredExit = false;
+
+const clearTimers = () => {
+  if (revealTimer) {
+    clearTimeout(revealTimer);
+    revealTimer = null;
+  }
+  if (slideFallbackTimer) {
+    clearTimeout(slideFallbackTimer);
+    slideFallbackTimer = null;
+  }
+  if (exitFallbackTimer) {
+    clearTimeout(exitFallbackTimer);
+    exitFallbackTimer = null;
+  }
+};
 
 const waitForIntroFont = async () => {
   if (!("fonts" in document) || !document.fonts) return;
 
   try {
-    await document.fonts.load('400 1em "Caprasimo-Regular"');
+    await Promise.race([
+      document.fonts.load('400 1em "Caprasimo-Regular"'),
+      new Promise((resolve) => setTimeout(resolve, 300)),
+    ]);
   } catch {
     // Continue intro even if Font Loading API is unsupported or fails.
   }
@@ -54,94 +72,62 @@ const waitForIntroFont = async () => {
 
 const finishIntro = () => {
   if (!isVisible.value) return;
+  clearTimers();
   isVisible.value = false;
   document.body.style.overflow = previousOverflow;
   emit("done");
 };
 
-const runTileTransition = () => {
-  const tiles = [tile1, tile2, tile3, tile4, tile5].map((t) => t.value);
-  if (tiles.some((t) => !t)) return;
+const startExit = () => {
+  if (hasTriggeredExit || !isVisible.value) return;
+  hasTriggeredExit = true;
+  if (slideFallbackTimer) {
+    clearTimeout(slideFallbackTimer);
+    slideFallbackTimer = null;
+  }
 
-  exitTimeline = gsap.timeline({ onComplete: finishIntro });
-
-  gsap.set(tiles, { xPercent: 0, force3D: true });
+  isExiting.value = true;
 
   // Keep content reveal synchronized with the wipe so production chunk timing
   // does not create a visible pop/flicker behind the tiles.
-  exitTimeline
-    .call(() => {
-      window.dispatchEvent(new CustomEvent("intro:reveal"));
-    }, null, 0.12)
-    .to(tiles, {
-      xPercent: -102,
-      duration: 0.7,
-      ease: "power3.inOut",
-      stagger: 0.1,
-    }, 0)
-    .to(titleEl.value, { opacity: 0, duration: 0.25, ease: "power2.out" }, 0.18);
+  revealTimer = setTimeout(() => {
+    window.dispatchEvent(new CustomEvent("intro:reveal"));
+  }, 100);
+
+  // Safety fallback in case animationend doesn't fire (e.g. background tab).
+  exitFallbackTimer = setTimeout(finishIntro, 1100);
 };
 
-const runSlideAnimation = () => {
-  if (!seg1.value || !seg2.value || !seg3.value || !seg4.value) return;
-
-  const slideDuration = 1.5;
-  const wave2Offset = 0.08;
-
-  slideTimeline = gsap.timeline({
-    onComplete: () => runTileTransition(),
-  });
-
-  // Wave 1 — outer segments
-  slideTimeline
-    .fromTo(
-      seg1.value,
-      { x: "2.5em" },
-      { x: "0em", duration: slideDuration, ease: "power2.out" },
-      0
-    )
-    .fromTo(
-      seg4.value,
-      { x: "-2em" },
-      { x: "0em", duration: slideDuration, ease: "power2.out" },
-      0
-    )
-
-    // Wave 2 — inner segments
-    .fromTo(
-      seg2.value,
-      { x: "-3.5em" },
-      { x: "0em", duration: slideDuration, ease: "power2.out" },
-      wave2Offset
-    )
-    .fromTo(
-      seg3.value,
-      { x: "2em" },
-      { x: "0em", duration: slideDuration, ease: "power2.out" },
-      wave2Offset
-    );
+const onSlideEnd = (event) => {
+  if (!event.animationName.startsWith("intro-slide-left")) return;
+  startExit();
 };
 
-onMounted(() => {
+const onTileExitEnd = (event) => {
+  if (!event.animationName.startsWith("intro-tile-wipe")) return;
+  finishIntro();
+};
+
+onMounted(async () => {
   previousOverflow = document.body.style.overflow;
   document.body.style.overflow = "hidden";
 
-  requestAnimationFrame(async () => {
-    await waitForIntroFont();
-    isTitleReady.value = true;
-    requestAnimationFrame(() => runSlideAnimation());
-  });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.dispatchEvent(new CustomEvent("intro:reveal"));
+    finishIntro();
+    return;
+  }
+
+  await waitForIntroFont();
+  if (!isVisible.value) return;
+
+  isTitleReady.value = true;
+  // Safety fallback in case animationend is skipped.
+  slideFallbackTimer = setTimeout(startExit, 1350);
 });
 
 onBeforeUnmount(() => {
-  if (slideTimeline) {
-    slideTimeline.kill();
-    slideTimeline = null;
-  }
-  if (exitTimeline) {
-    exitTimeline.kill();
-    exitTimeline = null;
-  }
+  clearTimers();
   document.body.style.overflow = previousOverflow;
 });
 </script>
@@ -152,6 +138,7 @@ onBeforeUnmount(() => {
   inset: 0;
   z-index: 200;
   overflow: hidden;
+  contain: strict;
 }
 
 .intro-tiles {
@@ -163,51 +150,70 @@ onBeforeUnmount(() => {
 
 .intro-tile {
   position: absolute;
-  inset: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
-  background-color: white;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
+  height: 20.5%;
+  background-color: #ffffff;
   backface-visibility: hidden;
-  transform: translateZ(0);
+  transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
 .intro-tile:nth-child(1) {
-  clip-path: inset(0 0 79.6% 0);
-  -webkit-clip-path: inset(0 0 79.6% 0);
+  top: 0%;
 }
 .intro-tile:nth-child(2) {
-  clip-path: inset(19.6% 0 59.6% 0);
-  -webkit-clip-path: inset(19.6% 0 59.6% 0);
+  top: 20%;
 }
 .intro-tile:nth-child(3) {
-  clip-path: inset(39.6% 0 39.6% 0);
-  -webkit-clip-path: inset(39.6% 0 39.6% 0);
+  top: 40%;
 }
 .intro-tile:nth-child(4) {
-  clip-path: inset(59.6% 0 19.6% 0);
-  -webkit-clip-path: inset(59.6% 0 19.6% 0);
+  top: 60%;
 }
 .intro-tile:nth-child(5) {
-  clip-path: inset(79.6% 0 0 0);
-  -webkit-clip-path: inset(79.6% 0 0 0);
+  top: 80%;
+}
+
+.intro-tile.is-exiting {
+  animation: intro-tile-wipe 0.68s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.intro-tile.is-exiting:nth-child(1) {
+  animation-delay: 0s;
+}
+.intro-tile.is-exiting:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.intro-tile.is-exiting:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.intro-tile.is-exiting:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.intro-tile.is-exiting:nth-child(5) {
+  animation-delay: 0.24s;
 }
 
 .intro-title {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
   z-index: 2;
   pointer-events: none;
   opacity: 0;
+  will-change: opacity;
 }
 
 .intro-title.is-ready {
   opacity: 1;
+  transition: opacity 0.22s ease-out;
+}
+
+.intro-title.is-exiting {
+  opacity: 0;
+  transition: opacity 0.22s ease-out;
 }
 
 .title-row {
@@ -221,7 +227,6 @@ onBeforeUnmount(() => {
 
 .title-charts-cont span {
   display: inline-block;
-  will-change: transform;
   font-family: "Caprasimo-Regular", "Oxanium", sans-serif;
   font-weight: 400;
   text-transform: uppercase;
@@ -230,11 +235,53 @@ onBeforeUnmount(() => {
   line-height: 1;
   color: #000;
   white-space: nowrap;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.intro-title.is-ready .seg-1 {
+  animation: intro-slide-right 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-title.is-ready .seg-2 {
+  animation: intro-slide-left 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+.intro-title.is-ready .seg-3 {
+  animation: intro-slide-right 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
 }
 
 .title-space {
   font-size: clamp(2.2rem, 5.5vw, 4rem);
   width: 0.3em;
+}
+
+@keyframes intro-slide-right {
+  0% {
+    transform: translate3d(115%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-slide-left {
+  0% {
+    transform: translate3d(-115%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-tile-wipe {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-102%, 0, 0);
+  }
 }
 
 @media (max-width: 640px) {
