@@ -67,6 +67,7 @@ import { makeMagnetic } from '@/composables/useMagnetic.js';
 import vibeVineImg from '@/assets/vibe-vine.webp';
 import animationGalleryImg from '@/assets/animation-gallery.webp';
 import motionShowcaseImg from '@/assets/motion-showcase.webp';
+import chocolateBarImg from '@/assets/chocolate-bar.webp';
 
 const { t } = useI18n();
 const router = useRouter();
@@ -106,6 +107,15 @@ const projects = computed(() => [
     image: motionShowcaseImg,
     github: "https://github.com/varunhunakunti2-crypto/Motion-SHowcase",
     link: "https://motion-s-howcase.vercel.app/"
+  },
+  {
+    id: 6,
+    category: "E-COMMERCE • BRANDING",
+    title: t('projects.chocolateBar') || "Burst! — Energy Bars",
+    description: t('projects.chocolateBarSubtitle') || "Artisanal small-batch fruit & cacao energy bars dipped in 70% dark chocolate.",
+    tags: ["Next.js", "React", "Tailwind CSS"],
+    image: chocolateBarImg,
+    link: "https://chocalatebar.vercel.app/"
   }
 ]);
 

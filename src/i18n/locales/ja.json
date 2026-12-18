@@ -140,7 +140,9 @@
     "animationGallery": "animation_gallary",
     "animationGallerySubtitle": "A place to display your masterpiece. Artists can display their masterpieces, and buyers can discover and collect.",
     "motionShowcase": "My Showcase Project",
-    "motionShowcaseSubtitle": "A visually rich React application that explores dynamic user interfaces."
+    "motionShowcaseSubtitle": "A visually rich React application that explores dynamic user interfaces.",
+    "chocolateBar": "Burst! — Energy Bars",
+    "chocolateBarSubtitle": "Artisanal small-batch fruit & cacao energy bars dipped in 70% dark chocolate."
   },
   "projectDetail": {
     "back": "Back",
@@ -307,6 +309,53 @@
             "Complex animation sequences",
             "Engaging micro-interactions",
             "Modern aesthetic design"
+          ]
+        }
+      }
+    },
+    "6": {
+      "status": "Small-Batch Energy Bar Brand & Storefront",
+      "title": "Burst! — Energy Bars",
+      "sections": {
+        "description": {
+          "title": "Project Overview",
+          "p1": "Burst! is a vibrant, interactive brand storefront for artisanal small-batch fruit and cacao energy bars dipped in 70% dark chocolate.",
+          "p2": "Built with Next.js and Tailwind CSS, featuring bold product packaging visuals, flavour exploration, brand storytelling, and responsive storefront navigation."
+        },
+        "features": {
+          "title": "Main Features",
+          "items": [
+            "Interactive flavour showcase",
+            "Bold editorial & product-first layout",
+            "Smooth navigation & section transitions",
+            "Brand story & delivery sections",
+            "Mobile-responsive storefront UI"
+          ]
+        },
+        "techStack": {
+          "title": "Tech Stack",
+          "frontend": "Next.js, React, Tailwind CSS",
+          "backend": "Next.js App Router (Turbopack)",
+          "database": "npm",
+          "auth": "ESLint",
+          "deployment": "Vercel"
+        },
+        "modules": {
+          "title": "Skills Demonstrated",
+          "items": [
+            "Brand Storytelling UI",
+            "Next.js App Router",
+            "Responsive Web Design",
+            "Asset Optimization"
+          ]
+        },
+        "highlights": {
+          "title": "Highlights",
+          "items": [
+            "Fast page loads with preloaded WebP & SVG assets",
+            "Distinctive high-contrast brand palette",
+            "Smooth interactive navigation",
+            "Deployed on Vercel"
           ]
         }
       }
