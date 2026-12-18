@@ -136,16 +136,13 @@
       :aria-expanded="isOpen"
       @click.stop="toggle"
     >
-      <svg v-if="!isOpen" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.9"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-3.8-.8L3 21l1.9-5.2A8.2 8.2 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"
-        />
-      </svg>
+      <img
+        v-if="!isOpen"
+        :src="mascotIcon"
+        alt=""
+        class="bot-fab-mascot"
+        aria-hidden="true"
+      />
       <svg v-else viewBox="0 0 24 24" aria-hidden="true">
         <path
           fill="none"
@@ -162,6 +159,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import mascotIcon from "@/assets/chatbot-mascot.webp";
 
 const { t, locale } = useI18n();
 
@@ -329,23 +327,28 @@ const onKeydown = (event) => {
   if (event.key === "Escape" && isOpen.value) closeChat();
 };
 
-/* ---------------- hide on scroll ---------------- */
+/* ---------------- hide in contact / footer (matches Home.vue social icons) ---------------- */
 
-let lastScrollY = 0;
+const TABLET_MAX = 1024;
+const CONTACT_FADE_MOBILE_MULTIPLIER = 7;
 
-const onScroll = () => {
-  // Keep the button visible while the panel is open or near the top of the page.
-  if (isOpen.value) return;
-
-  const y = window.scrollY;
-  if (y <= 80) {
+const updateContactVisibility = () => {
+  if (isOpen.value) {
     isHidden.value = false;
-  } else if (y > lastScrollY + 4) {
-    isHidden.value = true; // scrolling down -> tuck the icon away
-  } else if (y < lastScrollY - 4) {
-    isHidden.value = false; // scrolling up -> bring it back
+    return;
   }
-  lastScrollY = y;
+
+  const contactEl = document.getElementById("contact");
+  if (!contactEl) {
+    isHidden.value = false;
+    return;
+  }
+
+  const triggerOffset =
+    window.innerWidth <= TABLET_MAX
+      ? window.innerHeight * CONTACT_FADE_MOBILE_MULTIPLIER
+      : window.innerHeight;
+  isHidden.value = window.scrollY + triggerOffset >= contactEl.offsetTop;
 };
 
 const setTimer = (fn, delay) => {
@@ -368,8 +371,9 @@ onMounted(() => {
 
   window.addEventListener("click", onWindowClick);
   window.addEventListener("keydown", onKeydown);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  lastScrollY = window.scrollY;
+  window.addEventListener("scroll", updateContactVisibility, { passive: true });
+  window.addEventListener("resize", updateContactVisibility, { passive: true });
+  updateContactVisibility();
 
   // Offer a one-time nudge after a short delay.
   setTimer(() => {
@@ -384,7 +388,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener("click", onWindowClick);
   window.removeEventListener("keydown", onKeydown);
-  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("scroll", updateContactVisibility);
+  window.removeEventListener("resize", updateContactVisibility);
   timers.forEach((id) => window.clearTimeout(id));
 });
 
@@ -439,6 +444,14 @@ watch(locale, () => {
 .bot-fab svg {
   width: 1.35rem;
   height: 1.35rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bot-fab-mascot {
+  width: 2.35rem;
+  height: 2.35rem;
+  object-fit: contain;
+  pointer-events: none;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

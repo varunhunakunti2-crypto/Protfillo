@@ -110,7 +110,7 @@ const projects = computed(() => [
   },
   {
     id: 6,
-    category: "E-COMMERCE • BRANDING",
+    category: "PRODUCT BRAND",
     title: t('projects.chocolateBar') || "Burst! — Energy Bars",
     description: t('projects.chocolateBarSubtitle') || "Artisanal small-batch fruit & cacao energy bars dipped in 70% dark chocolate.",
     tags: ["Next.js", "React", "Tailwind CSS"],
